@@ -21,23 +21,27 @@ const Player = () => {
     method: 'GET',
     headers: {
       accept: 'application/json',
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiZDUyMGExZTQxZjRkYzNiMzBiODc2YTkwZmZlMjgzNCIsIm5iZiI6MTc3MjU2ODE4MS43OTIsInN1YiI6IjY5YTczZTc1OTEyMDc5OWZiYjA4MDQwYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.87JuRffaSpE_a7xyyPhqM1iMc-0ns132t0x3vvtF0Wc'
+      Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
     }
   };
 
   useEffect(() => {
     fetch(`https://api.themoviedb.org/3/movie/${id}/videos`, options)
       .then(res => res.json())
-      .then(res => setApiData(res.results[0]))
+      // A film with no trailers returns an empty results array, so fall back
+      // to an empty object rather than setting state to undefined.
+      .then(res => setApiData(res.results?.[0] ?? {}))
       .catch(err => console.error(err));
   },[])
 
   return (
     <div className='player'>
-      <img src={back_arrow_icon} alt="" onClick={()=>{navigate(-2)}} />
-      <iframe width='90%' height='90%' src={'https://www.youtube.com/embed/${apiData.key}'} title='trailer' frameBorder='0' allowFullScreen ></iframe>
+      <img src={back_arrow_icon} alt="Back" onClick={()=>{navigate(-2)}} />
+      {apiData.key
+        ? <iframe width='90%' height='90%' src={`https://www.youtube.com/embed/${apiData.key}`} title='trailer' frameBorder='0' allowFullScreen ></iframe>
+        : <p className='player-empty'>No trailer available for this title.</p>}
       <div className="player-info">
-        <p>{apiData.published_at.slice(0, 10)}</p>
+        <p>{apiData.published_at?.slice(0, 10)}</p>
         <p>{apiData.name}</p>
         <p>{apiData.type}</p>
       </div>

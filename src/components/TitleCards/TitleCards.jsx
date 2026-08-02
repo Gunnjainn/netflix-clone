@@ -15,7 +15,7 @@ const TitleCards = ({title, category}) => {
     method: 'GET',
     headers: {
       accept: 'application/json',
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiZDUyMGExZTQxZjRkYzNiMzBiODc2YTkwZmZlMjgzNCIsIm5iZiI6MTc3MjU2ODE4MS43OTIsInN1YiI6IjY5YTczZTc1OTEyMDc5OWZiYjA4MDQwYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.87JuRffaSpE_a7xyyPhqM1iMc-0ns132t0x3vvtF0Wc'
+      Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
     }
   };
 
